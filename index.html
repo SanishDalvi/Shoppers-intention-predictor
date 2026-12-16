@@ -1781,6 +1781,7 @@
         overflow-y: visible;
       }
       .shop-shell {
+        display: block;
         width: 100%;
         max-width: 100%;
         min-height: auto;
@@ -1795,7 +1796,7 @@
         grid-template-rows: auto;
         padding: 16px 16px 24px;
         row-gap: 14px;
-        overflow: visible;
+        overflow: hidden;
       }
       .c, .tl, .tr, .bl, .br, .bc {
         position: relative;
@@ -1804,31 +1805,42 @@
       }
       .acct {
         grid-row: 1;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 10px;
         width: 100%;
       }
-      .goldPill { margin: 0 0 0 auto; }
+      .acctHex { width: 52px; height: 58px; }
+      .acctLbl { font-size: 13px; }
+      .acctPts { font-size: 19px; }
+      .goldPill { margin: 0 0 0 auto; font-size: 12px; padding: 5px 11px; border-radius: 8px; }
       .prod {
         grid-row: 2;
         align-items: stretch;
         width: 100%;
       }
-      .prodWord { font-size: max(18px, calc(20 * var(--u))); }
+      .prodWord { font-size: 20px; }
       .prodList { margin-top: 8px; width: 100%; }
-      .headRow { margin: 0; padding: 8px 10px; }
+      .headRow { margin: 0; padding: 6px 8px; }
+      .numHex { width: 50px; height: 56px; }
+      .numVal { font-size: 15px; }
+      .modelName { font-size: 21px; }
+      .modelSub { font-size: 10.5px; }
       .featRows {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-        gap: 10px;
-        margin-top: 8px;
+        grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+        gap: 8px;
+        margin-top: 10px;
       }
-      .featRow { margin-left: 0; }
+      .featRow { margin-left: 0; gap: 8px; }
+      .featHex { width: 40px; height: 44px; }
+      .featTitle { font-size: 12.5px; }
+      .featSub { font-size: 9.5px; letter-spacing: 0.1em; }
       .heroBoxMob {
+        display: block;
         grid-row: 3;
         position: relative;
         width: 100%;
-        height: calc(272 * var(--u));
+        height: calc(256 * var(--u));
         overflow: hidden;
       }
       .giant, .shoeWrap, .shadow, .shoeAura {
@@ -1880,7 +1892,7 @@
         height: 36px;
         border-radius: 18px;
       }
-      .shipNums { right: 16px; font-size: 14px; }
+      .shipNums { right: 28px; font-size: 13.5px; }
       .shipTextWrap { flex-wrap: wrap; font-size: 13.5px; gap: 6px; }
       .actionsMobRow {
         grid-row: 7;
@@ -1889,10 +1901,10 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 10px 14px;
+        gap: 8px 10px;
       }
-      .act { font-size: 14px; gap: 8px; }
-      .keyCircle { width: 32px; height: 32px; font-size: 15px; }
+      .act { font-size: 13px; gap: 6px; }
+      .keyCircle { width: 28px; height: 28px; font-size: 13.5px; }
       .px { translate: 0 0 !important; }
       .predictor-shell {
         border-left: none;
@@ -1987,9 +1999,11 @@
     </defs>
   </svg>
 
-  <!-- Hidden Giant Measure Clone -->
-  <div class="giantMeasure" id="giantMeasure" aria-hidden="true">
-    <span>Aero</span><span class="sp"></span><span>Drift</span>
+  <!-- Hidden Giant Measure Clone (Zero Document Footprint) -->
+  <div style="position:fixed;inset:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1" aria-hidden="true">
+    <div class="giantMeasure" id="giantMeasure">
+      <span>Aero</span><span class="sp"></span><span>Drift</span>
+    </div>
   </div>
 
   <div class="dual-app">

@@ -1,0 +1,14 @@
+.venv/
+datasets/
+*.joblib
+*.py
+*.csv
+*.png
+__pycache__/
+requirements.txt
+PATTERN_ANALYSIS_REPORT.md
+feature_importance_guide.txt
+model_tree.json
+README.md
+
+

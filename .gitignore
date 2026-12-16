@@ -1,0 +1,21 @@
+# Python & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Heavy datasets & binary model pickles (kept locally, not needed in GitHub)
+datasets/
+*.csv
+*.joblib
+*.png
+
+# Deploy & OS artifacts
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+
+

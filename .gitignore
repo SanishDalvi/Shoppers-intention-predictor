@@ -6,11 +6,12 @@ __pycache__/
 venv/
 env/
 
-# Heavy datasets & binary model pickles (kept locally, not needed in GitHub)
+# Heavy datasets, binary model pickles, & Vercel Python trigger
 datasets/
 *.csv
 *.joblib
 *.png
+requirements.txt
 
 # Deploy & OS artifacts
 .vercel/

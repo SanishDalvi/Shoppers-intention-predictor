@@ -426,7 +426,7 @@
       transform-origin: center center;
     }
 
-    /* 5. Shoe Stage (Interactive 3D Float & Drag Orbit) */
+    /* 5. Shoe Stage (Clean Floating Presentation & Tap Specs) */
     .shoeWrap {
       --x: 695; --y: 362;
       --sw: calc(452 * var(--u));
@@ -435,10 +435,9 @@
       z-index: 2;
       perspective: calc(1150 * var(--u));
       pointer-events: auto;
-      cursor: grab;
-      touch-action: none;
+      cursor: pointer;
+      touch-action: pan-y;
     }
-    .shoeWrap.is-dragging { cursor: grabbing; }
     .shoeFloat {
       position: relative;
       width: 100%;
@@ -446,48 +445,15 @@
       transform-style: preserve-3d;
       will-change: transform;
     }
-    /* Outer .shoe animates in clean camera space (never flipped by spinDeg) */
     .shoe {
       position: absolute;
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transform-style: preserve-3d;
       will-change: transform, opacity, filter;
     }
     .shoe.active,
     .shoe.is-exiting { opacity: 1; }
-    /* Inner .shoeSpin executes continuous 360-deg in-place turntable orbit */
-    .shoeSpin {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      backface-visibility: visible;
-      will-change: transform, filter;
-    }
-    .shoe .fit {
-      backface-visibility: visible;
-      transform-style: preserve-3d;
-    }
-    .shoe .shoeDepthBack {
-      position: absolute;
-      inset: 0;
-      transform: translateZ(-6px);
-      filter: brightness(0.68);
-      opacity: 0.78;
-      pointer-events: none;
-      backface-visibility: visible;
-    }
-    .shoe .shoeDepthFront {
-      position: absolute;
-      inset: 0;
-      transform: translateZ(3px);
-      pointer-events: none;
-      backface-visibility: visible;
-    }
-    .shoe img {
-      backface-visibility: visible;
-    }
     .shoeInner {
       position: absolute;
     }
@@ -1795,27 +1761,40 @@
 
     .heroBoxMob, .actionsMobRow { display: contents; }
 
-    /* ==================== SMALL SCREENS & PORTRAIT (SECTION 11) ==================== */
-    @media (max-width: 820px), (max-aspect-ratio: 1/1) {
-      :root { --u: min(100vw / 430, 100svh / 860); }
-      html, body { overflow-y: auto; height: auto; }
-      .dual-app {
-        grid-template-columns: 1fr;
+    /* ==================== DYNAMIC MOBILE & TABLET RESPONSIVE LAYOUT ==================== */
+    @media (max-width: 1024px), (max-aspect-ratio: 1/1) {
+      :root { --u: clamp(0.78px, calc(min(100vw, 560px) / 430), 1.24px); }
+      html, body {
+        width: 100%;
+        max-width: 100%;
         height: auto;
-        overflow: visible;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      .dual-app {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: visible;
       }
       .shop-shell {
-        min-height: 100svh;
-        overflow: visible;
+        width: 100%;
+        max-width: 100%;
+        min-height: auto;
+        overflow: hidden;
       }
       .stage {
         width: 100%;
+        max-width: 100%;
         height: auto;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto calc(330 * var(--u)) auto auto auto auto;
-        padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(26 * var(--u));
-        row-gap: calc(10 * var(--u));
+        grid-template-rows: auto;
+        padding: 16px 16px 24px;
+        row-gap: 14px;
         overflow: visible;
       }
       .c, .tl, .tr, .bl, .br, .bc {
@@ -1823,51 +1802,136 @@
         left: auto; right: auto; top: auto; bottom: auto;
         transform: none;
       }
-      .acct { grid-row: 1; }
-      .prod { grid-row: 2; align-items: flex-start; width: 100%; }
-      .prodWord { font-size: calc(20 * var(--u)); }
-      .prodList { margin-top: calc(8 * var(--u)); width: 100%; }
-      .featRows { display: grid; grid-template-columns: 1fr 1fr; gap: calc(8 * var(--u)); margin-top: calc(8 * var(--u)); }
+      .acct {
+        grid-row: 1;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+      }
+      .goldPill { margin: 0 0 0 auto; }
+      .prod {
+        grid-row: 2;
+        align-items: stretch;
+        width: 100%;
+      }
+      .prodWord { font-size: max(18px, calc(20 * var(--u))); }
+      .prodList { margin-top: 8px; width: 100%; }
+      .headRow { margin: 0; padding: 8px 10px; }
+      .featRows {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 10px;
+        margin-top: 8px;
+      }
       .featRow { margin-left: 0; }
       .heroBoxMob {
         grid-row: 3;
         position: relative;
         width: 100%;
-        height: calc(330 * var(--u));
+        height: calc(272 * var(--u));
+        overflow: hidden;
       }
-      .giant, .shoeWrap, .shadow, .shoeAura { position: absolute; left: 50%; transform: translate(-50%, -50%); }
-      .giant { top: 44%; font-size: calc(74 * var(--gk) * var(--u)); }
-      .shoeAura { top: 47%; width: calc(360 * var(--u)); height: calc(360 * var(--u)); }
-      .shoeWrap { top: 47%; --sw: calc(330 * var(--u)); }
-      .shadow { top: 88%; width: calc(300 * var(--u)); }
-      .sel { grid-row: 4; justify-content: center; margin-top: calc(36 * var(--u)); gap: calc(10 * var(--u)); }
+      .giant, .shoeWrap, .shadow, .shoeAura {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .giant { top: 44%; font-size: clamp(38px, calc(66 * var(--gk) * var(--u)), 74px); max-width: 100%; }
+      .shoeAura { top: 47%; width: min(calc(340 * var(--u)), 86vw); height: min(calc(340 * var(--u)), 86vw); }
+      .shoeWrap { top: 48%; --sw: min(calc(300 * var(--u)), 84vw); }
+      .shadow { top: 88%; width: min(calc(270 * var(--u)), 76vw); }
+      .sel {
+        grid-row: 4;
+        width: 100%;
+        justify-content: center;
+        margin-top: 12px;
+        gap: 8px;
+      }
       .rail {
-        --thumb: calc(46 * var(--u));
+        --thumb: calc(44 * var(--u));
         --gap: calc(8 * var(--u));
         --padX: calc(10 * var(--u));
-        width: calc(5 * var(--thumb) + 4 * var(--gap) + 2 * var(--padX));
-        padding: calc(40 * var(--u)) var(--padX) calc(38 * var(--u));
-        margin: calc(-40 * var(--u)) calc(-10 * var(--u)) calc(-38 * var(--u));
+        width: min(calc(5 * var(--thumb) + 4 * var(--gap) + 2 * var(--padX)), calc(100% - 82px));
+        padding: calc(36 * var(--u)) var(--padX) calc(32 * var(--u));
+        margin: calc(-36 * var(--u)) 0 calc(-32 * var(--u));
       }
       .pill {
-        width: calc(46 * var(--u));
-        height: calc(84 * var(--u));
-        margin-top: calc(-40 * var(--u));
-        border-radius: calc(23 * var(--u));
+        width: var(--thumb);
+        height: calc(80 * var(--u));
+        margin-top: calc(-38 * var(--u));
+        border-radius: calc(22 * var(--u));
       }
-      .thumbBtn.selThumb { transform: translateY(calc(-17 * var(--u))); }
-      .desc { grid-row: 5; }
-      .ship { grid-row: 6; }
-      .shipBar { width: calc(200 * var(--u)); }
+      .thumbBtn.selThumb { transform: translateY(calc(-16 * var(--u))); }
+      .desc {
+        grid-row: 5;
+        font-size: clamp(13.5px, calc(15 * var(--u)), 16.5px);
+      }
+      .ship {
+        grid-row: 6;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .shipBar {
+        flex: 1 1 170px;
+        width: auto;
+        min-width: 155px;
+        max-width: 100%;
+        height: 36px;
+        border-radius: 18px;
+      }
+      .shipNums { right: 16px; font-size: 14px; }
+      .shipTextWrap { flex-wrap: wrap; font-size: 13.5px; gap: 6px; }
       .actionsMobRow {
         grid-row: 7;
+        width: 100%;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: calc(8 * var(--u));
+        gap: 10px 14px;
       }
+      .act { font-size: 14px; gap: 8px; }
+      .keyCircle { width: 32px; height: 32px; font-size: 15px; }
       .px { translate: 0 0 !important; }
-      .predictor-shell { border-left: none; border-top: 1px solid rgba(255, 255, 255, .20); }
+      .predictor-shell {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, .20);
+        height: auto;
+        overflow: visible;
+      }
+      .pred-scroll {
+        overflow: visible;
+        padding: 8px 16px 28px;
+      }
+      .a-header { padding: 14px 16px 10px; flex-wrap: wrap; }
+      .a-tabs-wrap { padding: 0 16px 10px; }
+      .a-live-badge { max-width: 156px; }
+      .shopOverlay {
+        position: fixed;
+        inset: 0;
+        padding: 12px;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .shopSheet {
+        width: 100%;
+        max-width: 460px;
+        height: auto;
+        max-height: 90dvh;
+        padding: 20px 18px;
+        gap: 14px;
+        border-radius: 20px;
+      }
+    }
+    @media (max-width: 520px) {
+      .tele-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .a-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detailHeroCard { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px; }
+      .detailThumbBox { width: 96px; height: 80px; }
+      .perfRow { grid-template-columns: 92px 1fr 34px; font-size: 0.74rem; }
+      .v-bars-plot, .v-xaxis { gap: 3px; }
+      .v-xaxis span { font-size: 8px; }
     }
 
     /* ==================== REDUCED MOTION (SECTION 12) ==================== */
@@ -2027,9 +2091,9 @@
           <div class="shadow c" id="shoeShadow"></div>
 
           <!-- 5. 12-Layer Stacked Shoe -->
-          <div class="shoeWrap c" id="shoeWrap" tabindex="0" role="button" aria-label="Drag to rotate sneaker in 3D or click to inspect shoe details">
+          <div class="shoeWrap c" id="shoeWrap" tabindex="0" role="button" aria-label="Tap or click to inspect shoe details">
             <div class="shoeFloat" id="shoeFloat"></div>
-            <div class="shoeHintPill">Drag 3D · Click for specs</div>
+            <div class="shoeHintPill">Tap for specs &amp; details</div>
           </div>
         </div>
 
@@ -2459,7 +2523,7 @@
     document.documentElement.style.setProperty("--boxAr", BOX_AR.toFixed(4));
 
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isSmall = () => window.matchMedia("(max-width: 820px), (max-aspect-ratio: 1/1)").matches;
+    const isSmall = () => window.matchMedia("(max-width: 1024px), (max-aspect-ratio: 1/1)").matches;
 
     // ==================== STATE ====================
     let cur = 5; // Start on #06 Ember (Aero Drift)
@@ -2471,9 +2535,7 @@
     let uPx = 1;
     let mx = 0, my = 0, tx = 0, ty = 0;
     let hoverShoe = false, hoverPop = 0, hoverZ = 0;
-    let draggingShoe = false, dragStartX = 0, dragStartY = 0, dragMoved = 0, dragStartYaw = 0, dragStartPitch = 0;
-    let dragTargetYaw = 0, dragTargetPitch = 0, dragYaw = 0, dragPitch = 0;
-    let spinDeg = -18, spinVel = 0, lastAnimNow = 0, dragStartSpin = -18, lastSpinMoveAt = 0, lastDragClientX = 0;
+    let lastAnimNow = 0;
     let warmDecoded = false;
 
     const SHOE_SPEC_MAP = {
@@ -2616,12 +2678,13 @@
       const shell = $("shopShell");
       if (!shell) return;
       if (isSmall()) {
-        uPx = Math.min(window.innerWidth / 430, window.innerHeight / 860);
-        document.documentElement.style.setProperty("--u", uPx + "px");
+        const mobileW = Math.min(window.innerWidth || 430, 560);
+        uPx = Math.max(0.78, Math.min(mobileW / 430, 1.24));
+        document.documentElement.style.setProperty("--u", uPx.toFixed(4) + "px");
       } else {
         const r = shell.getBoundingClientRect();
         uPx = Math.min(r.width / 1440, r.height / 900);
-        document.documentElement.style.setProperty("--u", uPx + "px");
+        document.documentElement.style.setProperty("--u", uPx.toFixed(4) + "px");
       }
     }
 
@@ -2680,7 +2743,6 @@
 
     // ==================== BUILD SHOP STAGE ====================
     const shoeLayers = [];
-    const shoeSpins = [];
     const thumbBtns = [];
 
     function buildShopStage() {
@@ -2688,22 +2750,13 @@
       const trackEl = $("track");
 
       SHOES.forEach((shoe, idx) => {
-        // 12 stacked shoe layers: camera-space .shoe transition wrapper + 360-deg .shoeSpin inner stage
+        // 12 crisp front-facing shoe layers with camera-space slide/fade transitions (no rotation spin)
         const layer = document.createElement("div");
         layer.className = "shoe" + (idx === cur ? " active" : "");
-        const spinWrap = document.createElement("div");
-        spinWrap.className = "shoeSpin";
         const w = shoe.isSingle ? 1600 : 3504;
-        const backPlane = createFitEl(shoe, w, true);
-        backPlane.classList.add("shoeDepthBack");
-        const frontPlane = createFitEl(shoe, w, true);
-        frontPlane.classList.add("shoeDepthFront");
-        spinWrap.appendChild(backPlane);
-        spinWrap.appendChild(frontPlane);
-        layer.appendChild(spinWrap);
+        layer.appendChild(createFitEl(shoe, w, true));
         floatEl.appendChild(layer);
         shoeLayers.push(layer);
-        shoeSpins.push(spinWrap);
 
         // 12 thumbnails
         const btn = document.createElement("button");
@@ -2856,10 +2909,6 @@
       applyTheme(shoe, reducedMotion);
       document.title = shoe.name + " — Sneakers · ShopPulse AI";
 
-      // Reset drag rotation gently on switch so new shoe enters cleanly framed
-      dragTargetYaw = 0;
-      dragTargetPitch = 0;
-
       if (reducedMotion) {
         shoeLayers.forEach((l, i) => {
           l.classList.toggle("active", i === cur);
@@ -2887,20 +2936,16 @@
           }
         });
 
-        // Sculptural turntable spin kick links departing & arriving shoes into one fluid gesture
-        spinVel = Math.max(-320, Math.min(320, spinVel + dir * 210));
-
         if (oldL.getAnimations) oldL.getAnimations().forEach((a) => a.cancel());
         oldL.classList.remove("active");
         oldL.classList.add("is-exiting");
-        // Fast, silky Nike/Adidas camera-space exit with optical focus blur & Z-depth recede
+        // Smooth horizontal slide + soft depth fade out (zero rotation)
         oldL.animate(
           [
-            { transform: "translate3d(0, 0, 0) scale(1) rotateZ(0deg)", opacity: 1, filter: "blur(0px)" },
-            { transform: `translate3d(${(-dir * 38).toFixed(1)}px, -8px, -78px) scale(0.91) rotateZ(${(-dir * 2.2).toFixed(1)}deg)`, opacity: 0.65, filter: "blur(2.5px)", offset: 0.45 },
-            { transform: `translate3d(${(-dir * 82).toFixed(1)}px, -18px, -180px) scale(0.76) rotateZ(${(-dir * 5.2).toFixed(1)}deg)`, opacity: 0, filter: "blur(8px)" }
+            { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1, filter: "blur(0px)" },
+            { transform: `translate3d(${(-dir * 72).toFixed(1)}px, 0, -90px) scale(0.86)`, opacity: 0, filter: "blur(7px)" }
           ],
-          { duration: 390, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" }
+          { duration: 360, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" }
         ).onfinish = () => {
           if (layerTokens[prevIdx] !== oldTok) return;
           oldL.classList.remove("is-exiting");
@@ -2910,15 +2955,13 @@
         if (newL.getAnimations) newL.getAnimations().forEach((a) => a.cancel());
         newL.classList.remove("is-exiting");
         newL.classList.add("active");
-        // Crisp 560ms luxury arrival gliding smoothly out of focus into rest
+        // Clean forward slide + opacity reveal (zero rotation)
         newL.animate(
           [
-            { transform: `translate3d(${(dir * 80).toFixed(1)}px, 14px, -130px) scale(0.81) rotateZ(${(dir * 5.2).toFixed(1)}deg)`, opacity: 0, filter: "blur(9px)" },
-            { transform: `translate3d(${(dir * 18).toFixed(1)}px, 2px, -20px) scale(0.975) rotateZ(${(dir * 1.1).toFixed(1)}deg)`, opacity: 0.94, filter: "blur(1.2px)", offset: 0.44 },
-            { transform: `translate3d(${(-dir * 2).toFixed(1)}px, -1px, 6px) scale(1.012) rotateZ(${(-dir * 0.3).toFixed(1)}deg)`, opacity: 1, filter: "blur(0px)", offset: 0.78 },
-            { transform: "translate3d(0, 0, 0) scale(1) rotateZ(0deg)", opacity: 1, filter: "blur(0px)" }
+            { transform: `translate3d(${(dir * 72).toFixed(1)}px, 0, -90px) scale(0.86)`, opacity: 0, filter: "blur(8px)" },
+            { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1, filter: "blur(0px)" }
           ],
-          { duration: 560, delay: 80, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" }
+          { duration: 500, delay: 70, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" }
         ).onfinish = () => {
           if (layerTokens[cur] !== newTok) return;
           if (newL.getAnimations) newL.getAnimations().forEach((a) => a.cancel());
@@ -2928,20 +2971,20 @@
           $("shoeAura").animate(
             [
               { opacity: 0.45, transform: "translate(-50%,-50%) scale(0.88)" },
-              { opacity: 0.95, transform: "translate(-50%,-50%) scale(1.15)", offset: 0.45 },
+              { opacity: 0.92, transform: "translate(-50%,-50%) scale(1.12)", offset: 0.45 },
               { opacity: 0.52, transform: "translate(-50%,-50%) scale(1)" }
             ],
-            { duration: 680, easing: "cubic-bezier(.16, 1, .3, 1)" }
+            { duration: 600, easing: "cubic-bezier(.16, 1, .3, 1)" }
           );
         }
 
         $("shoeShadow").animate(
           [
             { opacity: 0.92 },
-            { opacity: 0.26, offset: 0.38 },
+            { opacity: 0.35, offset: 0.38 },
             { opacity: 0.92 }
           ],
-          { duration: 660, easing: "cubic-bezier(.16, 1, .3, 1)" }
+          { duration: 580, easing: "cubic-bezier(.16, 1, .3, 1)" }
         );
 
         slideMaskText($("prodNumVal"), shoe.num);
@@ -3510,62 +3553,12 @@
 
     $("shoeWrap").addEventListener("mouseenter", () => { hoverShoe = true; });
     $("shoeWrap").addEventListener("mouseleave", () => { hoverShoe = false; });
-    $("shoeWrap").addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 && e.pointerType === "mouse") return;
-      stopAutoplay();
-      draggingShoe = true;
-      dragMoved = 0;
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-      lastDragClientX = e.clientX;
-      dragStartSpin = spinDeg;
-      dragStartPitch = dragTargetPitch;
-      spinVel = 0;
-      lastSpinMoveAt = performance.now();
-      $("shoeWrap").classList.add("is-dragging");
-      if ($("shoeWrap").setPointerCapture) {
-        try { $("shoeWrap").setPointerCapture(e.pointerId); } catch (_) {}
-      }
-    });
-    $("shoeWrap").addEventListener("pointermove", (e) => {
-      if (!draggingShoe) return;
-      const dx = e.clientX - dragStartX;
-      const dy = e.clientY - dragStartY;
-      dragMoved = Math.max(dragMoved, Math.hypot(dx, dy));
-      const nowMove = performance.now();
-      const dtMove = Math.max(0.008, (nowMove - lastSpinMoveAt) / 1000);
-      spinVel = ((e.clientX - lastDragClientX) * 0.65) / dtMove;
-      lastDragClientX = e.clientX;
-      lastSpinMoveAt = nowMove;
-      spinDeg = dragStartSpin + dx * 0.65;
-      dragTargetPitch = Math.max(-24, Math.min(24, dragStartPitch - dy * 0.16));
-    });
-    let lastPointerOpenAt = 0;
-    function finishShoeDrag(allowClickOpen) {
-      if (!draggingShoe) return;
-      draggingShoe = false;
-      $("shoeWrap").classList.remove("is-dragging");
-      if (dragMoved >= 12) {
-        aiClicks.image_picker = 1;
-        aiRaw.ProductRelated_Duration = Number((aiRaw.ProductRelated_Duration + 4).toFixed(1));
-        aiRaw.BounceRates = 0;
-        logAiEvent("Spun #" + SHOES[cur].num + " " + SHOES[cur].name + " 360° in place", "360° Inspection");
-      } else if (allowClickOpen) {
-        lastPointerOpenAt = performance.now();
-        openShoeDetails();
-      }
-    }
-    $("shoeWrap").addEventListener("pointerup", () => finishShoeDrag(true));
-    $("shoeWrap").addEventListener("pointercancel", () => finishShoeDrag(false));
     $("shoeWrap").addEventListener("click", () => {
-      if (performance.now() - lastPointerOpenAt > 250 && dragMoved < 6) {
-        stopAutoplay();
-        openShoeDetails();
-      }
+      stopAutoplay();
+      openShoeDetails();
     });
 
     function animLoop(now) {
-      const dt = lastAnimNow ? Math.min(0.05, Math.max(0.001, (now - lastAnimNow) / 1000)) : 0.016;
       lastAnimNow = now;
       if (!reducedMotion) {
         const small = isSmall();
@@ -3582,44 +3575,25 @@
           my = 0;
         }
 
-        // Continuous 360° in-place turntable spin on ALL screen sizes
-        const rad = (spinDeg * Math.PI) / 180;
-        const absCos = Math.abs(Math.cos(rad));
-        if (!draggingShoe) {
-          dragTargetPitch *= 0.94;
-          const baseSpinSpeed = hoverShoe ? 14 : 46;
-          const edgeGlideBoost = 1 + 1.05 * (1 - absCos);
-          spinDeg = (spinDeg + (baseSpinSpeed * edgeGlideBoost + spinVel) * dt) % 360;
-          spinVel *= 0.92;
-        }
-        dragPitch += (dragTargetPitch - dragPitch) * 0.16;
-        hoverPop += ((hoverShoe || draggingShoe ? 1 : 0) - hoverPop) * 0.09;
-        hoverZ += ((hoverShoe || draggingShoe ? 24 * uPx : 0) - hoverZ) * 0.09;
+        hoverPop += ((hoverShoe ? 1 : 0) - hoverPop) * 0.1;
+        hoverZ += ((hoverShoe ? 18 * uPx : 0) - hoverZ) * 0.1;
 
         const bob = Math.sin(now * 0.0018);
-        const floatY = bob * -8 * uPx;
-        const pitch = 7 + (-my * 5) + dragPitch;
-        const roll = Math.sin(rad) * -2.6;
-        const sc = 1 + hoverPop * 0.045;
+        const floatY = bob * -6 * uPx;
+        const sc = 1 + hoverPop * 0.04;
+        const tiltY = small ? 0 : mx * 6;
+        const tiltX = small ? 0 : -my * 4;
 
         const floatEl = $("shoeFloat");
         floatEl.style.transform =
-          `translate3d(0px, ${floatY.toFixed(2)}px, ${hoverZ.toFixed(2)}px) scale(${sc.toFixed(4)})`;
-
-        const spinTr = `rotateX(${pitch.toFixed(2)}deg) rotateY(${spinDeg.toFixed(2)}deg) rotateZ(${roll.toFixed(2)}deg)`;
-        const spinBr = `brightness(${(0.88 + 0.14 * absCos).toFixed(3)})`;
-        for (let i = 0; i < shoeSpins.length; i++) {
-          if (i === cur || shoeLayers[i].classList.contains("is-exiting") || shoeLayers[i].classList.contains("active")) {
-            shoeSpins[i].style.transform = spinTr;
-            shoeSpins[i].style.filter = spinBr;
-          }
-        }
+          `translate3d(0px, ${floatY.toFixed(2)}px, ${hoverZ.toFixed(2)}px) scale(${sc.toFixed(4)})` +
+          (small ? "" : ` rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`);
 
         if (introDone) {
-          const shadowWidth = (0.58 + 0.42 * absCos) * (1 + bob * 0.05);
-          const shadowOp = 0.85 - bob * 0.12 - (1 - absCos) * 0.2;
+          const shadowWidth = 1 + bob * 0.05;
+          const shadowOp = 0.85 - bob * 0.12;
           $("shoeShadow").style.scale = `${shadowWidth.toFixed(4)} 1`;
-          $("shoeShadow").style.opacity = Math.max(0.32, shadowOp).toFixed(3);
+          $("shoeShadow").style.opacity = Math.max(0.42, shadowOp).toFixed(3);
         }
       }
       requestAnimationFrame(animLoop);
@@ -3634,6 +3608,7 @@
       $("prevBtn").disabled = false;
       $("nextBtn").disabled = false;
       updateThumbTrack(cur, false);
+      setTimeout(() => { updateUnitSize(); measureGiantRef(); updateThumbTrack(cur, false); }, 150);
 
       if (reducedMotion) {
         stage.classList.remove("pre");
@@ -3655,12 +3630,12 @@
 
       shoeLayers[cur].animate(
         [
-          { opacity: 0, transform: "translateY(-14%) scale(.94) rotate(-4deg)" },
-          { opacity: 1, offset: 0.35 },
-          { transform: "translateY(1.2%) scale(1.005) rotate(.4deg)", offset: 0.72 },
-          { opacity: 1, transform: "translateY(0) scale(1) rotate(0deg)" }
+          { opacity: 0, transform: "translateY(-10%) scale(.95)" },
+          { opacity: 1, offset: 0.4 },
+          { transform: "translateY(0.8%) scale(1.004)", offset: 0.74 },
+          { opacity: 1, transform: "translateY(0) scale(1)" }
         ],
-        { duration: 1500, delay: 380, easing: "cubic-bezier(.33,1,.68,1)", fill: "backwards" }
+        { duration: 920, delay: 220, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }
       );
 
       $("shoeShadow").animate(

@@ -842,10 +842,10 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 26px;
-      padding: 24px 24px 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 24px 56px rgba(4, 12, 20, 0.38);
       overflow-y: auto;
       scrollbar-width: thin;
@@ -890,14 +890,14 @@
     #sheetBody {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      flex: 1;
-      min-height: 0;
+      gap: 20px;
+      flex: 1 0 auto;
     }
+    #sheetBody > * { flex-shrink: 0; }
     .detSection {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .detSectionLbl {
       font-size: 0.72rem;
@@ -953,13 +953,15 @@
     .sizeBtn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px) scale(1.03); }
     .sizeBtn:active { transform: scale(0.95); }
     .sizeBtn.active {
-      background: #ffffff;
-      color: #08141e;
-      border-color: #ffffff;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      background: linear-gradient(180deg,
+        color-mix(in oklab, var(--bgA) 62%, rgba(255, 255, 255, 0.18)) 0%,
+        color-mix(in oklab, var(--bgDeep) 76%, rgba(0, 0, 0, 0.22)) 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 18px color-mix(in srgb, var(--bgDeep) 38%, transparent);
       animation: sizeSelectPop 0.28s cubic-bezier(.16,1,.3,1);
     }
-    .sizeGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .sizeGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .bagList { display: grid; gap: 11px; }
     .bagRow {
       display: flex;
@@ -982,26 +984,35 @@
     }
     .sheetFooter {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
     .sheetBtnPrimary {
-      border: 1px solid #ffffff;
-      background: #ffffff;
-      color: #08141e;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: linear-gradient(180deg,
+        color-mix(in oklab, var(--bgA) 66%, rgba(255, 255, 255, 0.18)) 0%,
+        color-mix(in oklab, var(--bgDeep) 82%, rgba(0, 0, 0, 0.20)) 100%);
+      color: #ffffff;
       font-weight: 600;
-      min-height: 44px;
+      min-height: 46px;
       padding: 12px 16px;
       border-radius: 14px;
       cursor: pointer;
       font-size: 0.88rem;
       letter-spacing: 0.01em;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
-      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 24px color-mix(in srgb, var(--bgDeep) 42%, transparent);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .sheetBtnPrimary:hover:not(:disabled) { transform: translateY(-1px); background: rgba(255, 255, 255, 0.92); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22); }
+    .sheetBtnPrimary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg,
+        color-mix(in oklab, var(--bgA) 74%, rgba(255, 255, 255, 0.26)) 0%,
+        color-mix(in oklab, var(--bgDeep) 74%, rgba(0, 0, 0, 0.14)) 100%);
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 14px 28px color-mix(in srgb, var(--bgDeep) 48%, transparent);
+    }
     .sheetBtnPrimary:disabled { opacity: 0.45; cursor: not-allowed; }
     .sheetBtnSecondary {
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -1043,8 +1054,9 @@
       width: 126px;
       height: 102px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: inset 0 1px 0 #ffffff, 0 8px 20px rgba(0, 0, 0, 0.14);
+      background: color-mix(in srgb, var(--bgB) 34%, rgba(255, 255, 255, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px rgba(0, 0, 0, 0.14);
       display: grid;
       place-items: center;
       padding: 10px;
@@ -1057,9 +1069,9 @@
     .detailHeroCard:hover .detailThumbBox .fit {
       transform: scale(1.08);
     }
-    .specGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .specGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .specTile {
-      padding: 12px 14px;
+      padding: 14px 15px;
       border-radius: 16px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.11) 100%);
       border: 1px solid rgba(255, 255, 255, 0.18);

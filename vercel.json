@@ -4,7 +4,16 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(.*\\.(js|css|json))",
+      "source": "/model_data.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/inference.js",
       "headers": [
         {
           "key": "Cache-Control",
